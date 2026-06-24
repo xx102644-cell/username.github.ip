@@ -1,0 +1,241 @@
+/* === الأساسيات === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: #0f172a;  /* أزرق غامق راقي */
+    color: #e2e8f0;
+    direction: rtl;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+/* === شاشة الترحيب الزجاجية === */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(16px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.4s;
+}
+
+.glass-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(100, 116, 139, 0.2);
+    border-radius: 2rem;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.logo {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.glass-card h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #f1f5f9;
+}
+
+.sub {
+    color: #94a3b8;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/* أزرار */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    margin: 0.7rem 0;
+    border: none;
+    border-radius: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.sub-btn {
+    background: #3b82f6;
+}
+.sub-btn:hover {
+    background: #2563eb;
+}
+
+.enter-btn {
+    background: #10b981;
+}
+.enter-btn:hover {
+    background: #059669;
+}
+
+.enter-btn:disabled {
+    background: #475569;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.hint {
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+/* === التطبيق الرئيسي === */
+.main-app.hidden {
+    display: none;
+}
+
+.main-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* الشريط العلوي */
+.top-bar {
+    background: #1e293b;
+    padding: 0.8rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #facc15;
+}
+
+/* مشغل الفيديو */
+.player-section {
+    position: relative;
+    background: #000;
+    aspect-ratio: 16 / 9;
+    max-height: 50vh;
+}
+
+.video-player {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none; /* يظهر عند التشغيل */
+}
+
+.stream-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* قسم المباريات */
+.matches-section {
+    flex: 1;
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+}
+
+.section-title {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #cbd5e1;
+    font-weight: 700;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 0.5rem;
+}
+
+.matches-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* تصميم كروت المباريات */
+.match-card {
+    min-width: 160px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 1.2rem;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+    backdrop-filter: blur(4px);
+    flex-shrink: 0;
+}
+
+.match-card:hover {
+    transform: translateY(-4px);
+    border-color: #3b82f6;
+}
+
+.match-card .teams {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: #f1f5f9;
+}
+
+.match-card .time {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.match-card .status {
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    display: inline-block;
+}
+
+.status-live {
+    background: #dc2626;
+    color: white;
+}
+
+.status-upcoming {
+    background: #f59e0b;
+    color: #0f172a;
+}
+
+/* للشاشات المتوسطة والكبيرة */
+@media (min-width: 768px) {
+    .matches-row {
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+    .match-card {
+        min-width: 180px;
+    }
+}

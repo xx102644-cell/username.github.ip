@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaser Live TV</title>
+    <!-- خط عصري يدعم العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- طبقة الترحيب الزجاجية -->
+    <div id="welcomeOverlay" class="overlay">
+        <div class="glass-card">
+            <div class="logo">⚽</div>
+            <h1>مرحباً بك في منصتك</h1>
+            <p class="sub">لمشاهدة المباريات بدون إعلانات، اشترك أولاً في قناة اليوتيوب</p>
+            <a id="subscribeBtn" class="btn sub-btn" href="#" target="_blank">🔔 اشترك في القناة</a>
+            <button id="enterBtn" class="btn enter-btn" disabled>🚀 دخول المنصة</button>
+            <p id="timerHint" class="hint">بعد الاشتراك، انتظر ثانيتين ثم ادخل</p>
+        </div>
+    </div>
+
+    <!-- الواجهة الرئيسية -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- شريط علوي -->
+        <header class="top-bar">
+            <span class="brand">🏆 Yaser Live</span>
+        </header>
+
+        <!-- مشغل الفيديو -->
+        <div class="player-section">
+            <video id="videoPlayer" class="video-player" controls></video>
+            <div id="streamMessage" class="stream-msg">
+                <span>📡</span> اختر مباراة من القائمة لبدء المشاهدة
+            </div>
+        </div>
+
+        <!-- قسم المباريات -->
+        <section class="matches-section">
+            <h2 class="section-title">⚡ مباريات اليوم</h2>
+            <div id="matchesContainer" class="matches-row">
+                <!-- البطاقات تتولد هنا -->
+            </div>
+        </section>
+    </div>
+
+    <!-- مكتبة hls.js -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</body>
+</html>
